@@ -18,9 +18,6 @@ La specifica è data da questo testo, da leggere insieme a:
 > [!IMPORTANT]
 > Può svolgere questo esonero solo chi ha consegnato e superato il primo esonero (TCP).
 
-> [!NOTE]
-> **Aggiornamento dell'11/12/2026**: il nome del server va risolto con `getaddrinfo()` e l'indirizzo IP convertito in stringa con `getnameinfo()`, come visto a lezione, al posto delle funzioni deprecate `gethostbyname()` e `inet_ntoa()` (sezione 4). Per questo su Windows i `main.c` includono `<winsock2.h>` e `<ws2tcpip.h>` invece di `<winsock.h>`: se avete già iniziato, sostituite il blocco di `#include` iniziale con quello aggiornato del template.
-
 ## 1. Protocollo
 
 Le strutture `conversion_request_t` e `conversion_response_t`, i codici di stato e le costanti sono definiti in [`protocol.h`](client-project/src/protocol.h). Client e server si scambiano queste strutture rispettando quattro regole:
