@@ -119,7 +119,7 @@ server-project [-p port]
 > [!WARNING]
 > L'opzione `-p` **non è opzionale da implementare**, né nel client né nel server: le parentesi quadre indicano solo che, se non la si passa, si usa `SERVER_PORT`. La correzione avvia il server con `-p` e una porta diversa da `SERVER_PORT`: se `-p` non è implementata, client e server non comunicano e l'esito è **negativo**.
 
-Il valore di `-s` può essere un nome di host o un indirizzo IP. Il client lo risolve con **`getaddrinfo()`**, che accetta entrambi, chiedendo un indirizzo IPv4 (`ai_family = AF_INET`); ricava la stringa dell'indirizzo con **`getnameinfo()`** e il flag `NI_NUMERICHOST`, e libera il risultato di `getaddrinfo()` con `freeaddrinfo()`. Anche il server ricava con `getnameinfo()` l'IP del client da stampare nel log. **Non sono ammesse le funzioni deprecate** `gethostbyname()`, `gethostbyaddr()`, `inet_addr()` e `inet_ntoa()`.
+Il valore di `-s` può essere un nome di host o un indirizzo IP. Il client lo risolve con **`getaddrinfo()`**, che accetta entrambi, chiedendo un indirizzo IPv4 (`ai_family = AF_INET`); ricava la stringa dell'indirizzo con `getnameinfo()` (flag `NI_NUMERICHOST`) oppure con `inet_ntoa()`, e libera il risultato di `getaddrinfo()` con `freeaddrinfo()`. **Non sono ammesse le funzioni deprecate** `gethostbyname()` e `gethostbyaddr()`.
 
 La riga di output del client ha la forma
 
