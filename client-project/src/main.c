@@ -8,8 +8,11 @@
  */
 
 #if defined WIN32
-#include <winsock.h>
-typedef int socklen_t;
+#ifndef _WIN32_WINNT
+#define _WIN32_WINNT 0x0601  // Windows 7 or later: getaddrinfo(), getnameinfo()
+#endif
+#include <winsock2.h>
+#include <ws2tcpip.h>
 #else
 #include <unistd.h>
 #include <sys/types.h>
@@ -56,7 +59,7 @@ int main(int argc, char *argv[]) {
 	// TODO: Set the receive timeout (see Assegnazione.md)
 
 	// TODO: Resolve the server name (-s) to an IP address
-	// gethostbyname(...);
+	// getaddrinfo(...);   // then getnameinfo(...) for the IP string
 
 	// TODO: Configure server address
 	// struct sockaddr_in server_addr;

@@ -18,6 +18,9 @@ La specifica è data da questo testo, da leggere insieme a:
 > [!IMPORTANT]
 > Può svolgere questo esonero solo chi ha consegnato e superato il primo esonero (TCP).
 
+> [!NOTE]
+> **Aggiornamento dell'11/12/2026**: il nome del server va risolto con `getaddrinfo()` e l'indirizzo IP convertito in stringa con `getnameinfo()`, come visto a lezione, al posto delle funzioni deprecate `gethostbyname()` e `inet_ntoa()` (sezione 4). Per questo su Windows i `main.c` includono `<winsock2.h>` e `<ws2tcpip.h>` invece di `<winsock.h>`: se avete già iniziato, sostituite il blocco di `#include` iniziale con quello aggiornato del template.
+
 ## 1. Protocollo
 
 Le strutture `conversion_request_t` e `conversion_response_t`, i codici di stato e le costanti sono definiti in [`protocol.h`](client-project/src/protocol.h). Client e server si scambiano queste strutture rispettando quattro regole:
@@ -119,7 +122,9 @@ server-project [-p port]
 > [!WARNING]
 > L'opzione `-p` **non è opzionale da implementare**, né nel client né nel server: le parentesi quadre indicano solo che, se non la si passa, si usa `SERVER_PORT`. La correzione avvia il server con `-p` e una porta diversa da `SERVER_PORT`: se `-p` non è implementata, client e server non comunicano e l'esito è **negativo**.
 
-Il valore di `-s` può essere un nome di host o un indirizzo IP: il client lo risolve con `gethostbyname()`, che accetta entrambi. La riga di output del client ha la forma
+Il valore di `-s` può essere un nome di host o un indirizzo IP. Il client lo risolve con **`getaddrinfo()`**, che accetta entrambi, chiedendo un indirizzo IPv4 (`ai_family = AF_INET`); ricava la stringa dell'indirizzo con **`getnameinfo()`** e il flag `NI_NUMERICHOST`, e libera il risultato di `getaddrinfo()` con `freeaddrinfo()`. Anche il server ricava con `getnameinfo()` l'IP del client da stampare nel log. **Non sono ammesse le funzioni deprecate** `gethostbyname()`, `gethostbyaddr()`, `inet_addr()` e `inet_ntoa()`.
+
+La riga di output del client ha la forma
 
 ```
 Ricevuto risultato dal server <nome> (ip <ip>). <risultato>
